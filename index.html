@@ -266,7 +266,7 @@ svg .fp{fill:var(--fill);fill-opacity:.5;stroke:var(--ink);stroke-width:1.2}
 <div class="evtop"><button class="evback" id="evClose" aria-label="Volver al modelo 3D">← Volver al modelo</button>
 <div class="evttl"><b>Evidencia en video</b><span>Pruebas del prototipo · Hyperborea AMR</span></div>
 <span class="evbadge" id="evCount"></span><button class="evb" id="evAdd">➕ Agregar</button></div>
-<div class="evbar" id="evAddBar"><span class="evnote">Pega el enlace de Google Drive (con acceso «Cualquier persona con el enlace»). Se ve al instante en este navegador; para que lo vean todos, usa «Copiar lista» y pégala en el archivo <b>evidencia.json</b> del repositorio.</span><select id="evType" class="evb"><option value="videos">Video</option><option value="imagenes">Imagen</option></select><input type="text" id="evTitle" placeholder="Título (ej. Prueba de marcha en piso cerámico)" maxlength="120"><input type="text" id="evLink" placeholder="Enlace de Google Drive"><button class="evb pri" id="evOk">Agregar</button><button class="evb" id="evCopy">Copiar lista</button></div>
+<div class="evbar" id="evAddBar"><span class="evnote">Pega el enlace de Google Drive (con acceso «Cualquier persona con el enlace»). Se ve al instante en este navegador; para que lo vean todos, usa «Copiar lista» y pégala en el archivo <b>evidencia.json</b> del repositorio.</span><select id="evType" class="evb"><option value="videos">Video</option><option value="imagenes">Imagen</option></select><input type="text" id="evTitle" placeholder="Título (ej. Prueba de marcha en piso cerámico)" maxlength="120"><input type="text" id="evLink" placeholder="Enlace de Google Drive"><button class="evb pri" id="evOk">Agregar</button><button class="evb" id="evCopy">Copiar lista</button><button class="evb" id="evRestore">Restaurar quitados</button></div>
 <div class="evmsg" id="evMsg" role="status"></div>
 <div class="evmain"><div class="evstage" id="evStage"></div><aside class="evside" aria-label="Lista de videos"><div style="display:flex;gap:6px"><button class="evb pri" id="evTabV" type="button">🎬 Videos</button><button class="evb" id="evTabI" type="button">🖼️ Imágenes</button></div><div id="evList" style="display:flex;flex-direction:column;gap:8px"></div></aside></div>
 </div>
@@ -1414,13 +1414,15 @@ var $e=function(s){return ov.querySelector(s)};
 var stage=$e('#evStage'),list=$e('#evList'),msg=$e('#evMsg'),addBar=$e('#evAddBar');
 /* Lista de respaldo. La lista real vive en el archivo evidencia.json */
 var base={videos:[],imagenes:[]},loc={videos:[],imagenes:[]},tab='videos',cur=0,loaded=false;
-var LS='hyp_ev_local_v1';
+var LS='hyp_ev_local_v1',LH='hyp_ev_hidden_v1',hid={videos:[],imagenes:[]};
 function say(t,err){msg.textContent=t||'';msg.className='evmsg'+(err?' err':'')}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function pid(u){u=String(u||'').trim();var m=u.match(/\/d\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/)||(/^[\w-]{20,}$/.test(u)?[0,u]:null);return m?m[1]:null}
 function fmt(d){try{return d?new Date(d+'T12:00:00').toLocaleDateString('es-CL',{dateStyle:'long'}):''}catch(e){return''}}
 function norm(arr){return (Array.isArray(arr)?arr:[]).map(function(x){var id=pid(x.url||x.id);return id?{title:x.title||'Sin título',id:id,date:x.date||''}:null}).filter(Boolean)}
-function all(k){return base[k].concat(loc[k])}
+function all(k){return base[k].filter(function(x){return hid[k].indexOf(x.id)<0}).concat(loc[k])}
+function saveHid(){try{localStorage.setItem(LH,JSON.stringify(hid))}catch(e){}}
+function loadHid(){try{var r=JSON.parse(localStorage.getItem(LH)||'null');if(r){hid.videos=r.videos||[];hid.imagenes=r.imagenes||[]}}catch(e){}}
 function saveLoc(){try{localStorage.setItem(LS,JSON.stringify(loc))}catch(e){}}
 function loadLoc(){try{var r=JSON.parse(localStorage.getItem(LS)||'null');if(r){loc.videos=norm(r.videos);loc.imagenes=norm(r.imagenes)}}catch(e){}}
 function thumb(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w}
@@ -1468,12 +1470,19 @@ function renderStage(){
   var nx=el('button','evb','Siguiente →');nx.disabled=cur>=items.length-1;nx.onclick=function(){cur++;render()};
   var ex=el('a','evb','Abrir en Drive ↗');ex.href='https://drive.google.com/file/d/'+encodeURIComponent(it.id)+'/view';ex.target='_blank';ex.rel='noopener';ex.style.textDecoration='none';
   nv.appendChild(pr);nv.appendChild(nx);nv.appendChild(ex);
-  var li=cur-base[tab].length;
-  if(li>=0){var x=el('button','evb bad','Quitar');x.title='Solo quita el que agregaste en este navegador';x.onclick=function(){loc[tab].splice(li,1);saveLoc();if(cur>0)cur--;render()};nv.appendChild(x)}
+  var x=el('button','evb bad','🗑 Quitar');x.title='Quita este elemento de la lista';
+  x.onclick=function(){
+    if(!confirm('¿Quitar «'+it.title+'»?'))return;
+    var li=loc[tab].indexOf(it);
+    if(li>=0){loc[tab].splice(li,1);saveLoc()}else{hid[tab].push(it.id);saveHid()}
+    if(cur>0)cur--;say('Quitado. Pulsa «Copiar lista» y pégala en evidencia.json para que se quite para todos.');render();
+  };
+  nv.appendChild(x);
   inf.appendChild(nv);stage.appendChild(inf);
 }
 $e('#evTabV').onclick=function(){setTab('videos')};
 $e('#evTabI').onclick=function(){setTab('imagenes')};
+$e('#evRestore').onclick=function(){hid={videos:[],imagenes:[]};saveHid();say('Se restauraron los elementos quitados.');cur=0;render()};
 $e('#evAdd').onclick=function(){addBar.classList.toggle('on')};
 $e('#evOk').onclick=function(){
   var k=$e('#evType').value,id=pid($e('#evLink').value),title=$e('#evTitle').value.trim();
@@ -1496,7 +1505,7 @@ document.addEventListener('keydown',function(e){
   var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT')return;
   if(e.key==='Escape'){e.stopPropagation();close()}
 },true);
-loadLoc();
+loadLoc();loadHid();
 try{fetch('evidencia.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){base.videos=norm(d.videos);base.imagenes=norm(d.imagenes)}loaded=true;if(ov.classList.contains('on'))render();else counts()}).catch(function(){loaded=true;counts()})}catch(e){loaded=true}
 counts();
 })();
