@@ -1,76 +1,20 @@
 {
   "videos": [
-    {
-      "title": "Prueba Funcionamiento Direccion 1",
-      "url": "https://drive.google.com/file/d/17CwyuvCCFJ90lCs0Ks_P8kZ8Nq4Og4Zq/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Calibracion Direccion Con Motores",
-      "url": "https://drive.google.com/file/d/1Nc0nBPTLIEb6-uuiddmsEBQ9VIAbVtLd/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Prueba Holonomia (Lateral)",
-      "url": "https://drive.google.com/file/d/1bS0A_dsryzJoIL6xaWnE9bUPYy4Kl0SF/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Prueba Holonomia (Avanza / Retroceso)",
-      "url": "https://drive.google.com/file/d/1kSvkfIovpXeyIJAfnp71IqP8X7bm7IFOhHnmLJXfSEk/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Prueba Holonomia (Diagonal)",
-      "url": "https://drive.google.com/file/d/16OxNeYv5VUyrVL7-2tvAK3cNfnoPPzhQ/view",
-      "date": "2026-12-13"
-    }
+    {"title": "Prueba Funcionamiento Direccion 1", "url": "https://drive.google.com/file/d/17CwyuvCCFJ90lCs0Ks_P8kZ8Nq4Og4Zq/view", "date": "2026-12-13"},
+    {"title": "Calibracion Direccion Con Motores", "url": "https://drive.google.com/file/d/1Nc0nBPTLIEb6-uuiddmsEBQ9VIAbVtLd/view", "date": "2026-12-13"},
+    {"title": "Prueba Holonomia (Lateral)", "url": "https://drive.google.com/file/d/1bS0A_dsryzJoIL6xaWnE9bUPYy4Kl0SF/view", "date": "2026-12-13"},
+    {"title": "Prueba Holonomia (Avanza / Retroceso)", "url": "https://drive.google.com/file/d/1kSvkfIovpXeyIJAfnp71IqP8X7bm7IFOhHnmLJXfSEk/view", "date": "2026-12-13"},
+    {"title": "Prueba Holonomia (Diagonal)", "url": "https://drive.google.com/file/d/16OxNeYv5VUyrVL7-2tvAK3cNfnoPPzhQ/view", "date": "2026-12-13"}
   ],
   "imagenes": [
-    {
-      "title": "Planificacion Prelimnar De Posicion De Componentes",
-      "url": "https://drive.google.com/file/d/1azFkV6KrnHtBHKB6vJwZX3EOT8DYg7Pe/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Instalacion De Primeros Esquineros",
-      "url": "https://drive.google.com/file/d/18QIMT1O-Lz2wEkTp1Wk1eQOh08xunqql/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Instalacion De Marco Inferior De Base",
-      "url": "https://drive.google.com/file/d/1ObPYVZucnTWG5puwVvLZjQpkptiW0Fg8/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Cableado Electrico",
-      "url": "https://drive.google.com/file/d/1xBS-B3yK9kyzFJugVwnOAzRjaJReYaSp/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Instalacion De Paredes / Techo",
-      "url": "https://drive.google.com/file/d/132JfmQcageOARugnuUO4fOrXpk1o3wEV/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Primera Version De App Hmi Hyperborea",
-      "url": "https://drive.google.com/file/d/16V_EphwTctPJaLxljQ2ekWWDbKYhE9gS/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Medicion Ajustes De Esquinero",
-      "url": "https://drive.google.com/file/d/1nfnZdjJLiuUOHf_gX5wsW8wswYzOj4ZJ/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Primera Prueba De Rastreo Lidar",
-      "url": "https://drive.google.com/file/d/1WNgKgGiPyEtHkbkvFMnaR39RnLfGk4G5/view",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "Primera Version 1.0 Hmi Hyperborea",
-      "url": "https://drive.google.com/file/d/1santInNPGw2BVba1N_ltTC1oN-5PfzA-/view",
-      "date": "2026-12-13"
-    }
+    {"title": "Planificacion Prelimnar De Posicion De Componentes", "url": "https://drive.google.com/file/d/1azFkV6KrnHtBHKB6vJwZX3EOT8DYg7Pe/view", "date": "2026-12-13"},
+    {"title": "Instalacion De Primeros Esquineros", "url": "https://drive.google.com/file/d/18QIMT1O-Lz2wEkTp1Wk1eQOh08xunqql/view", "date": "2026-12-13"},
+    {"title": "Instalacion De Marco Inferior De Base", "url": "https://drive.google.com/file/d/1ObPYVZucnTWG5puwVvLZjQpkptiW0Fg8/view", "date": "2026-12-13"},
+    {"title": "Cableado Electrico", "url": "https://drive.google.com/file/d/1xBS-B3yK9kyzFJugVwnOAzRjaJReYaSp/view", "date": "2026-12-13"},
+    {"title": "Instalacion De Paredes / Techo", "url": "https://drive.google.com/file/d/132JfmQcageOARugnuUO4fOrXpk1o3wEV/view", "date": "2026-12-13"},
+    {"title": "Primera Version De App Hmi Hyperborea", "url": "https://drive.google.com/file/d/16V_EphwTctPJaLxljQ2ekWWDbKYhE9gS/view", "date": "2026-12-13"},
+    {"title": "Medicion Ajustes De Esquinero", "url": "https://drive.google.com/file/d/1nfnZdjJLiuUOHf_gX5wsW8wswYzOj4ZJ/view", "date": "2026-12-13"},
+    {"title": "Primera Prueba De Rastreo Lidar", "url": "https://drive.google.com/file/d/1WNgKgGiPyEtHkbkvFMnaR39RnLfGk4G5/view", "date": "2026-12-13"},
+    {"title": "Primera Version 1.0 Hmi Hyperborea", "url": "https://drive.google.com/file/d/1santInNPGw2BVba1N_ltTC1oN-5PfzA-/view", "date": "2026-12-13"}
   ]
 }
