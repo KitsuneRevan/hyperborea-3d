@@ -226,7 +226,7 @@ svg .fp{fill:var(--fill);fill-opacity:.5;stroke:var(--ink);stroke-width:1.2}
     <button class="chip sq" id="spin" aria-pressed="false">Girar solo</button>
     <button class="chip sq" id="simBtn" aria-pressed="false">⟳ Simular movimiento</button>
     <button class="chip sq" id="mecBtn" aria-pressed="false">⚙ Mecanismo de dirección</button>
-    <button class="chip sq" id="evBtn">🎥 Evidencia en video</button>
+    <button class="chip sq" id="evBtn">🗂 Evidencia</button>
   </div>
   <main>
     <div id="stage">
@@ -262,13 +262,13 @@ svg .fp{fill:var(--fill);fill-opacity:.5;stroke:var(--ink);stroke-width:1.2}
     <aside id="panel" aria-live="polite"></aside>
   </main>
 </div>
-<div id="evOv" role="dialog" aria-modal="true" aria-label="Evidencia en video" aria-hidden="true">
+<div id="evOv" role="dialog" aria-modal="true" aria-label="Evidencia" aria-hidden="true">
 <div class="evtop"><button class="evback" id="evClose" aria-label="Volver al modelo 3D">← Volver al modelo</button>
-<div class="evttl"><b>Evidencia en video</b><span>Pruebas del prototipo · Hyperborea AMR</span></div>
+<div class="evttl"><b>Evidencia</b><span>Pruebas del prototipo · Hyperborea AMR</span></div>
 <span class="evbadge" id="evCount"></span><button class="evb" id="evAdd">➕ Agregar</button></div>
-<div class="evbar" id="evAddBar"><span class="evnote">Pega el enlace de Google Drive (con acceso «Cualquier persona con el enlace»). Se ve al instante en este navegador; para que lo vean todos, usa «Copiar lista» y pégala en el archivo <b>evidencia.json</b> del repositorio.</span><select id="evType" class="evb"><option value="videos">Video</option><option value="imagenes">Imagen</option></select><input type="text" id="evTitle" placeholder="Título (ej. Prueba de marcha en piso cerámico)" maxlength="120"><input type="text" id="evLink" placeholder="Enlace de Google Drive"><button class="evb pri" id="evOk">Agregar</button><button class="evb" id="evCopy">Copiar lista</button><button class="evb" id="evRestore">Restaurar quitados</button></div>
+<div class="evbar" id="evAddBar"><span class="evnote">Pega el enlace de Google Drive (con acceso «Cualquier persona con el enlace»). Se ve al instante en este navegador; para que lo vean todos, usa «Copiar lista» y pégala en el archivo <b>evidencia.json</b> del repositorio.</span><select id="evType" class="evb"><option value="videos">Video</option><option value="imagenes">Imagen</option><option value="codigos">Código / documento</option></select><input type="text" id="evTitle" placeholder="Título (ej. Prueba de marcha en piso cerámico)" maxlength="120"><input type="text" id="evLink" placeholder="Enlace de Google Drive"><button class="evb pri" id="evOk">Agregar</button><button class="evb" id="evCopy">Copiar lista</button><button class="evb" id="evRestore">Restaurar quitados</button></div>
 <div class="evmsg" id="evMsg" role="status"></div>
-<div class="evmain"><div class="evstage" id="evStage"></div><aside class="evside" aria-label="Lista de videos"><div style="display:flex;gap:6px"><button class="evb pri" id="evTabV" type="button">🎬 Videos</button><button class="evb" id="evTabI" type="button">🖼️ Imágenes</button></div><div id="evList" style="display:flex;flex-direction:column;gap:8px"></div></aside></div>
+<div class="evmain"><div class="evstage" id="evStage"></div><aside class="evside" aria-label="Lista de videos"><div style="display:flex;gap:6px"><button class="evb pri" id="evTabV" type="button">🎬 Videos</button><button class="evb" id="evTabI" type="button">🖼️ Imágenes</button><button class="evb" id="evTabC" type="button">💻 Códigos</button></div><div id="evList" style="display:flex;flex-direction:column;gap:8px"></div></aside></div>
 </div>
 <div id="lightbox" role="dialog" aria-label="Plano ampliado"><div class="box"><div class="nav"><button class="btn pri" id="lbClose">Cerrar plano</button></div><div id="lbBody"></div></div></div>
 
@@ -912,7 +912,7 @@ const dl=new THREE.DirectionalLight(0xffffff,.95); dl.position.set(500,900,400);
 const dl2=new THREE.DirectionalLight(0xbcd4ff,.35); dl2.position.set(-600,300,-500); scene.add(dl2);
 const grid=new THREE.GridHelper(1600,32,0x888888,0x888888); grid.position.y=GZ; scene.add(grid);
 const rig=new THREE.Group(); scene.add(rig);
-const robot=new THREE.Group(); robot.rotation.x=-Math.PI/2; rig.add(robot);   // (x,y,z) del robot -> (x, z, -y)
+const robot=new THREE.Group(); robot.rotation.x=-Math.PI/2; rig.add(robot);window.__hypRobot=robot;   // (x,y,z) del robot -> (x, z, -y)
 
 const partMats={}, partObjs={}, expObjs=[], allMeshes=[], keyObjs={};
 const DEFC={}; // colores por parte
@@ -1413,8 +1413,8 @@ if(!ov||!btn)return;
 var $e=function(s){return ov.querySelector(s)};
 var stage=$e('#evStage'),list=$e('#evList'),msg=$e('#evMsg'),addBar=$e('#evAddBar');
 /* Lista de respaldo. La lista real vive en el archivo evidencia.json */
-var base={videos:[],imagenes:[]},loc={videos:[],imagenes:[]},tab='videos',cur=0,loaded=false;
-var LS='hyp_ev_local_v1',LH='hyp_ev_hidden_v1',hid={videos:[],imagenes:[]};
+var base={videos:[],imagenes:[],codigos:[]},loc={videos:[],imagenes:[],codigos:[]},tab='videos',cur=0,loaded=false;
+var LS='hyp_ev_local_v1',LH='hyp_ev_hidden_v1',hid={videos:[],imagenes:[],codigos:[]};
 function say(t,err){msg.textContent=t||'';msg.className='evmsg'+(err?' err':'')}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function pid(u){u=String(u||'').trim();var m=u.match(/\/d\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/)||(/^[\w-]{20,}$/.test(u)?[0,u]:null);return m?m[1]:null}
@@ -1422,13 +1422,13 @@ function fmt(d){try{return d?new Date(d+'T12:00:00').toLocaleDateString('es-CL',
 function norm(arr){return (Array.isArray(arr)?arr:[]).map(function(x){var id=pid(x.url||x.id);return id?{title:x.title||'Sin título',id:id,date:x.date||''}:null}).filter(Boolean)}
 function all(k){return base[k].filter(function(x){return hid[k].indexOf(x.id)<0}).concat(loc[k])}
 function saveHid(){try{localStorage.setItem(LH,JSON.stringify(hid))}catch(e){}}
-function loadHid(){try{var r=JSON.parse(localStorage.getItem(LH)||'null');if(r){hid.videos=r.videos||[];hid.imagenes=r.imagenes||[]}}catch(e){}}
+function loadHid(){try{var r=JSON.parse(localStorage.getItem(LH)||'null');if(r){hid.videos=r.videos||[];hid.imagenes=r.imagenes||[];hid.codigos=r.codigos||[]}}catch(e){}}
 function saveLoc(){try{localStorage.setItem(LS,JSON.stringify(loc))}catch(e){}}
-function loadLoc(){try{var r=JSON.parse(localStorage.getItem(LS)||'null');if(r){loc.videos=norm(r.videos);loc.imagenes=norm(r.imagenes)}}catch(e){}}
+function loadLoc(){try{var r=JSON.parse(localStorage.getItem(LS)||'null');if(r){loc.videos=norm(r.videos);loc.imagenes=norm(r.imagenes);loc.codigos=norm(r.codigos)}}catch(e){}}
 function thumb(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w}
 function prev(id){return 'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview'}
-function counts(){var v=all('videos').length,im=all('imagenes').length;$e('#evCount').textContent=v+(v===1?' video':' videos')+' · '+im+(im===1?' imagen':' imágenes')}
-function setTab(t){tab=t;cur=0;$e('#evTabV').className='evb'+(t==='videos'?' pri':'');$e('#evTabI').className='evb'+(t==='imagenes'?' pri':'');render()}
+function counts(){var a=all('videos').length,b=all('imagenes').length,c=all('codigos').length;$e('#evCount').textContent=a+' videos · '+b+' imágenes · '+c+' códigos'}
+function setTab(t){tab=t;cur=0;[['videos','#evTabV'],['imagenes','#evTabI'],['codigos','#evTabC']].forEach(function(x){$e(x[1]).className='evb'+(t===x[0]?' pri':'')});render()}
 function render(){renderList();renderStage()}
 function renderList(){
   list.textContent='';counts();
@@ -1436,7 +1436,7 @@ function renderList(){
   items.forEach(function(it,n){
     var b=el('button','evit'+(n===cur?' sel':'')+(tab==='imagenes'?' img':''));b.type='button';
     var th=el('div','th');var im=document.createElement('img');im.loading='lazy';im.alt='';im.src=thumb(it.id,320);im.onerror=function(){im.remove()};th.appendChild(im);
-    if(tab==='videos')th.appendChild(el('i','','▶'));
+    if(tab!=='imagenes')th.appendChild(el('i','',tab==='videos'?'▶':'📄'));
     var tt=el('div','tt');tt.appendChild(el('b','',it.title));tt.appendChild(el('span','',fmt(it.date)));
     b.appendChild(th);b.appendChild(tt);b.onclick=function(){cur=n;render()};
     list.appendChild(b);
@@ -1446,14 +1446,14 @@ function renderStage(){
   stage.textContent='';
   var items=all(tab);
   if(!items.length){
-    var d=el('div','evempty');d.appendChild(el('div','big',tab==='videos'?'🎥':'🖼️'));
-    d.appendChild(el('b','',tab==='videos'?'Aún no hay videos de evidencia':'Aún no hay imágenes de evidencia'));
+    var d=el('div','evempty');d.appendChild(el('div','big',({videos:'🎥',imagenes:'🖼️',codigos:'💻'})[tab]));
+    d.appendChild(el('b','','Aún no hay '+({videos:'videos',imagenes:'imágenes',codigos:'códigos'})[tab]+' de evidencia'));
     d.appendChild(el('div','',loaded?'Próximamente se publicarán aquí las pruebas del prototipo.':'Cargando…'));
     stage.appendChild(d);return;
   }
   if(cur>=items.length)cur=0;
   var it=items[cur];
-  if(tab==='videos'){
+  if(tab!=='imagenes'){
     var pl=el('div','evplayer');var f=document.createElement('iframe');
     f.src=prev(it.id);f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.title=it.title;
     f.style.cssText='width:100%;height:100%;border:0;background:#000';pl.appendChild(f);stage.appendChild(pl);
@@ -1463,7 +1463,7 @@ function renderStage(){
     stage.appendChild(im);
   }
   var inf=el('div','evinfo');var t=el('div');t.appendChild(el('h3','',it.title));
-  t.appendChild(el('p','',(it.date?fmt(it.date)+' · ':'')+(tab==='videos'?'video ':'imagen ')+(cur+1)+' de '+items.length));
+  t.appendChild(el('p','',(it.date?fmt(it.date)+' · ':'')+({videos:'video ',imagenes:'imagen ',codigos:'documento '})[tab]+(cur+1)+' de '+items.length));
   inf.appendChild(t);
   var nv=el('div','evnav');
   var pr=el('button','evb','← Anterior');pr.disabled=cur<=0;pr.onclick=function(){cur--;render()};
@@ -1481,23 +1481,23 @@ function renderStage(){
   inf.appendChild(nv);stage.appendChild(inf);
 }
 $e('#evTabV').onclick=function(){setTab('videos')};
-$e('#evTabI').onclick=function(){setTab('imagenes')};
-$e('#evRestore').onclick=function(){hid={videos:[],imagenes:[]};saveHid();say('Se restauraron los elementos quitados.');cur=0;render()};
+$e('#evTabI').onclick=function(){setTab('imagenes')};$e('#evTabC').onclick=function(){setTab('codigos')};
+$e('#evRestore').onclick=function(){hid={videos:[],imagenes:[],codigos:[]};saveHid();say('Se restauraron los elementos quitados.');cur=0;render()};
 $e('#evAdd').onclick=function(){addBar.classList.toggle('on')};
 $e('#evOk').onclick=function(){
   var k=$e('#evType').value,id=pid($e('#evLink').value),title=$e('#evTitle').value.trim();
   if(!id){say('No reconozco ese enlace de Drive. Debe verse como https://drive.google.com/file/d/…/view',true);return}
-  loc[k].push({title:title||(k==='videos'?'Video':'Imagen'),id:id,date:new Date().toISOString().slice(0,10)});
+  loc[k].push({title:title||({videos:'Video',imagenes:'Imagen',codigos:'Código'})[k],id:id,date:new Date().toISOString().slice(0,10)});
   saveLoc();$e('#evLink').value='';$e('#evTitle').value='';
   say('Agregado. Para que lo vean todos, pulsa «Copiar lista» y pégala en evidencia.json.');
   setTab(k);cur=all(k).length-1;render();
 };
 $e('#evCopy').onclick=function(){
-  var out=JSON.stringify({videos:all('videos').map(function(x){return{title:x.title,url:'https://drive.google.com/file/d/'+x.id+'/view',date:x.date}}),imagenes:all('imagenes').map(function(x){return{title:x.title,url:'https://drive.google.com/file/d/'+x.id+'/view',date:x.date}})},null,2);
+  var out=JSON.stringify(['videos','imagenes','codigos'].reduce(function(o,k){o[k]=all(k).map(function(x){return{title:x.title,url:'https://drive.google.com/file/d/'+x.id+'/view',date:x.date}});return o},{}),null,2);
   function fb(){var ta=document.createElement('textarea');ta.value=out;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');say('Lista copiada. Pégala en evidencia.json.')}catch(e){say('No se pudo copiar automáticamente.',true)}ta.remove()}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out).then(function(){say('Lista copiada. Pégala en evidencia.json.')},fb);else fb();
 };
-function open(){ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render()}
+function open(){ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{render()}catch(e){say('Error al mostrar la evidencia: '+e.message,true)}}
 function close(){ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';stage.textContent=''}
 btn.onclick=open;$e('#evClose').onclick=close;
 document.addEventListener('keydown',function(e){
@@ -1506,9 +1506,163 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){e.stopPropagation();close()}
 },true);
 loadLoc();loadHid();
-try{fetch('evidencia.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){base.videos=norm(d.videos);base.imagenes=norm(d.imagenes)}loaded=true;if(ov.classList.contains('on'))render();else counts()}).catch(function(){loaded=true;counts()})}catch(e){loaded=true}
+try{fetch('evidencia.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){base.videos=norm(d.videos);base.imagenes=norm(d.imagenes);base.codigos=norm(d.codigos)}loaded=true;if(ov.classList.contains('on'))render();else counts()}).catch(function(){loaded=true;counts()})}catch(e){loaded=true}
 counts();
 })();
 </script>
 
+<style>
+#hsOv{--sb:#0e131a;--sp:#151c26;--sl:#2a3646;--si:#e6edf5;--sa:#4fc3f7;--sw:#ffb74d;--sk:#66bb6a;--se:#ef5350;position:fixed;inset:0;z-index:9999;background:var(--sb);color:var(--si);font:14px/1.4 system-ui,sans-serif;display:none;flex-direction:column}
+#hsOv.on{display:flex}
+#hsOv .st{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--sl);padding-top:calc(12px + env(safe-area-inset-top,0px))}
+#hsOv .st h2{margin:0;font-size:17px}#hsOv .st small{color:#8fa3b8;display:block;font-size:12px}
+#hsOv button{background:var(--sp);color:var(--si);border:1px solid var(--sl);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+#hsOv button:hover{border-color:var(--sa)}
+#hsOv .sb{flex:1;display:grid;grid-template-columns:1fr 300px;gap:14px;padding:14px;min-height:0}
+#hsOv .sm{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+#hsOv canvas#hsCv{width:100%;aspect-ratio:100/60;background:#0b1118;border:1px solid var(--sl);border-radius:12px}
+#hsOv .cap{background:var(--sp);border:1px solid var(--sl);border-radius:10px;padding:10px 12px;min-height:3.2em}
+#hsOv .cap b{color:var(--sa)}
+#hsOv .ct{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#hsOv .sl{overflow:auto;display:flex;flex-direction:column;gap:8px}
+#hsOv .si{display:flex;gap:10px;text-align:left;align-items:center;padding:8px}
+#hsOv .si.sel{border-color:var(--sa);background:#12263a}
+#hsOv .si canvas{width:96px;height:58px;border-radius:6px;background:#0b1118;flex:none}
+#hsOv .si b{display:block;font-size:13px}#hsOv .si span{color:#8fa3b8;font-size:12px}
+#hsOv .vw{position:relative;aspect-ratio:16/10;border:1px solid var(--sl);border-radius:12px;overflow:hidden;background:#0b1118}#hsOv #hsGl{width:100%;height:100%;display:block;touch-action:none}#hsOv canvas#hsCv{position:absolute;left:8px;bottom:8px;width:30%;aspect-ratio:100/60;border:1px solid var(--sl);border-radius:8px;opacity:.95}#hsOv.no3d #hsGl{display:none}#hsOv.no3d canvas#hsCv{position:static;width:100%;border-radius:12px}
+@media(max-width:820px){#hsOv .sb{grid-template-columns:1fr;overflow:auto}#hsOv .sl{flex-direction:row;overflow:auto}#hsOv .si{min-width:230px}}
+</style>
+<div id="hsOv" aria-hidden="true"><div class="st"><button id="hsClose" type="button">← Volver al modelo</button><div><h2>Simulación de operación</h2><small>Hyperborea AMR · animaciones conceptuales del funcionamiento</small></div></div>
+<div class="sb"><div class="sm"><div class="vw"><canvas id="hsGl"></canvas><canvas id="hsCv"></canvas></div><div class="cap" id="hsCap"></div><div class="ct"><button id="hsPlay" type="button">⏸ Pausar</button><button id="hsRst" type="button">↺ Reiniciar</button><button id="hsHome" type="button">🎥 Vista general</button><button id="hsFol" type="button">🎯 Seguir robot</button><input id="hsSeek" type="range" min="0" max="1000" value="0" style="flex:1;min-width:120px"></div></div><div class="sl" id="hsList"></div></div></div>
+<script>
+(function(){
+var ov=document.getElementById('hsOv'),cv=document.getElementById('hsCv'),cap=document.getElementById('hsCap'),lst=document.getElementById('hsList'),pl=document.getElementById('hsPlay'),sk=document.getElementById('hsSeek');
+var C={ok:'#66bb6a',w:'#ffb74d',e:'#ef5350',a:'#4fc3f7',g:'#2a3646'};
+function cl(v){return v<0?0:v>1?1:v}
+function lerp(a,b,u){return a+(b-a)*cl(u)}
+function room(c){c.strokeStyle='#5d7188';c.lineWidth=.8;c.strokeRect(4,4,92,52);c.fillStyle='rgba(255,255,255,.02)';c.fillRect(4,4,92,52)}
+function robot(c,x,y,a,col,al,dash){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=al==null?1:al;c.fillStyle=col;c.strokeStyle='#dff1ff';c.lineWidth=.35;if(dash)c.setLineDash([1,1]);c.beginPath();c.roundRect(-3.2,-3.2,6.4,6.4,1);c.fill();c.stroke();c.setLineDash([]);c.fillStyle='#0b1118';[[-2.6,-3.9],[1,-3.9],[-2.6,2.7],[1,2.7]].forEach(function(p){c.fillRect(p[0],p[1],1.6,1.2)});c.strokeStyle='#fff';c.lineWidth=.5;c.beginPath();c.moveTo(0,0);c.lineTo(4.6,0);c.stroke();c.restore()}
+function ray(c,x,y,x2,y2,col,dash){c.strokeStyle=col;c.lineWidth=.18;c.setLineDash(dash?[.8,.8]:[]);c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
+function txt(c,s,x,y,col){c.fillStyle=col||'#cfe0f0';c.font='2.4px system-ui';c.fillText(s,x,y)}
+var P={x:50,y:30,a:0};
+/* Escena 1: localización con QR (odometría + LIDAR) */
+var s1={id:'qr',name:'Localización con código QR',sub:'Odometría de ruedas + LIDAR corrigen la pose',T:14,th:8.6,draw:function(c,t){
+ room(c);var qx=70,qy=4;c.fillStyle='#fff';c.fillRect(qx-3,qy,6,1.6);c.fillStyle='#000';for(var i=0;i<5;i++)for(var j=0;j<2;j++)if((i+j)%2==0)c.fillRect(qx-3+i*1.2,qy+j*.8,1.1,.7);txt(c,'QR',qx-1.6,qy+4.4,'#fff');
+ var x,y,a=0,d;
+ if(t<5){x=lerp(12,70,t/5);y=48;d=58*cl(t/5)}else if(t<9){x=70;y=lerp(48,14,(t-5)/4);d=58+34*cl((t-5)/4);a=-Math.PI/2*cl((t-5)/1)}else if(t<11){x=70;y=14;a=-Math.PI/2;d=92}else{x=lerp(70,30,(t-11)/3);y=14;a=-Math.PI/2;d=40*cl((t-11)/3)}
+ var e=t<9?.09*d:(t<11?.09*92*cl(1-(t-9)/.6):0.03*d);var ex=x+e*.8,ey=y-e*.6;
+ P={x:x,y:y,a:a,ex:ex,ey:ey};
+ for(var k=0;k<36;k++){var th=k/36*Math.PI*2,dx=Math.cos(th),dy=Math.sin(th),m=1e9;if(dx>0)m=Math.min(m,(96-x)/dx);if(dx<0)m=Math.min(m,(4-x)/dx);if(dy>0)m=Math.min(m,(56-y)/dy);if(dy<0)m=Math.min(m,(4-y)/dy);ray(c,x,y,x+dx*m,y+dy*m,'rgba(79,195,247,.22)')}
+ c.strokeStyle=C.w;c.lineWidth=.25;c.setLineDash([.8,.8]);c.beginPath();c.arc(ex,ey,Math.max(.6,e),0,7);c.stroke();c.setLineDash([]);
+ robot(c,ex,ey,a,'#a1651a',.7,1);robot(c,x,y,a,'#2a6fb0');
+ if(t>=9&&t<11){c.fillStyle='rgba(102,187,106,.18)';c.beginPath();c.moveTo(x,y);c.lineTo(qx-5,qy+2);c.lineTo(qx+5,qy+2);c.fill();txt(c,'¡QR leído! pose absoluta',x+5,y-5,C.ok)}
+ txt(c,'Error de odometría: '+(e*1.4).toFixed(1)+' cm',8,9.5,C.w);
+ return t<9?'<b>Navegando.</b> La odometría de las ruedas (robot naranja) acumula deriva; el LIDAR mide la distancia a las paredes.':t<11?'<b>Lee el código QR.</b> Obtiene su posición real en el mapa.':'<b>Corrección aplicada.</b> La estimación se reinicia sobre la pose real y sigue con odometría + LIDAR.'}};
+/* Escena 2: esquive holonómico */
+var s2={id:'esq',name:'Esquive de obstáculos',sub:'Holonomía: se desplaza de lado sin girar',T:10,th:5,draw:function(c,t){
+ room(c);var u=cl(t/9),x=lerp(10,90,u),dev=x>34&&x<66?16*Math.sin(Math.PI*(x-34)/32):0,y=30-dev,x2=lerp(10,90,cl((t+.05)/9)),dv=x2>34&&x2<66?16*Math.sin(Math.PI*(x2-34)/32):0,vx=(x2-x)*20,vy=(-dv+dev)*20;
+ P={x:x,y:y,a:0,vx:vx,vy:vy};
+ c.strokeStyle='rgba(255,255,255,.2)';c.setLineDash([1,1.4]);c.beginPath();c.moveTo(10,30);c.lineTo(90,30);c.stroke();c.setLineDash([]);
+ c.fillStyle='#c0392b';c.fillRect(46,26,8,8);txt(c,'Obstáculo',44,24.5,'#ff9c92');
+ c.fillStyle=C.ok;c.beginPath();c.arc(90,30,1.6,0,7);c.fill();txt(c,'Meta',87,36,C.ok);
+ if(Math.abs(x-50)<30&&x<54)for(var q=0;q<5;q++)ray(c,x+3,y+(q-2)*.8,46,27+q*1.5,'rgba(239,83,80,.5)');
+ for(var k=0;k<=u*40;k++){var xx=lerp(10,90,k/40),dd=xx>34&&xx<66?16*Math.sin(Math.PI*(xx-34)/32):0;c.fillStyle='rgba(79,195,247,.35)';c.fillRect(xx,30-dd,.5,.5)}
+ robot(c,x,y,0,'#2a6fb0');var m=Math.hypot(vx,vy)||1;ray(c,x,y,x+vx/m*8,y+vy/m*8,C.w);c.fillStyle=C.w;c.beginPath();c.arc(x+vx/m*8,y+vy/m*8,.7,0,7);c.fill();
+ txt(c,'Orientación fija: 0°',8,9.5,'#fff');txt(c,'Flecha naranja = velocidad',8,13,C.w);
+ return x<34?'<b>Avanza hacia la meta</b> por la línea planificada.':x<66?'<b>Obstáculo detectado por LIDAR.</b> Al ser holonómico, se traslada lateralmente <b>sin cambiar su orientación</b>.':'<b>Esquive completado.</b> Retoma la línea y llega a la meta.'}};
+/* Escena 3: ventanas */
+var W3=[[22,34],[52,70],[78,86]];
+var s3={id:'win',name:'Detección de ventanas',sub:'El vidrio rompe el perfil de la pared en el LIDAR',T:12,th:9,draw:function(c,t){
+ room(c);c.fillStyle='#5d7188';c.fillRect(4,4,92,3);W3.forEach(function(w,i){c.fillStyle='#0b1118';c.fillRect(w[0],4,w[1]-w[0],3);c.strokeStyle='rgba(79,195,247,.7)';c.lineWidth=.3;c.strokeRect(w[0],4,w[1]-w[0],3)});
+ var x=lerp(10,90,t/11),y=30,n=0;P={x:x,y:y,a:-Math.PI/2};
+ for(var f=-50;f<=50;f+=5){var p=f*Math.PI/180,hx=x+(y-7)*Math.tan(p),hy=7,inW=W3.some(function(w){return hx>w[0]&&hx<w[1]});if(hx<4||hx>96)continue;if(inW)ray(c,x,y,hx,hy-2,'rgba(239,83,80,.7)',1);else ray(c,x,y,hx,hy,'rgba(102,187,106,.55)')}
+ W3.forEach(function(w,i){if(x>(w[0]+w[1])/2){n++;c.strokeStyle=C.w;c.lineWidth=.5;c.strokeRect(w[0]-.6,2.6,w[1]-w[0]+1.2,5.4);txt(c,'Ventana '+(i+1),w[0],2,C.w)}});
+ robot(c,x,y,-Math.PI/2,'#2a6fb0');txt(c,'Ventanas detectadas: '+n+' / 3',8,52,C.w);txt(c,'verde = retorno de pared · rojo = sin retorno',8,55,'#8fa3b8');
+ return n<3?'<b>Escanea la pared.</b> La pared devuelve señal (verde); el vidrio casi no refleja (rojo, sin retorno).':'<b>Perfil completo.</b> Cada hueco continuo en el perfil se marca como ventana y queda registrado.'}};
+var SEG=[['Avance',16,0,0,'Las cuatro ruedas giran en el mismo sentido.'],['Retroceso',-16,0,0,'El mismo movimiento en sentido contrario.'],['Desplazamiento lateral',0,-10,0,'Se traslada de lado sin girar: ventaja de ser holonómico.'],['Diagonal',14,10,0,'Combina avance y lateral al mismo tiempo, sin girar.'],['Giro sobre su propio eje',0,0,2*Math.PI,'Gira 360° sin desplazarse.']];
+var s6={id:'mov',name:'Catálogo de movimientos',sub:'Avance, lateral, diagonal y giro en sitio',T:15,th:10,draw:function(c,t){
+ room(c);var ph=Math.max(0,Math.min(4,Math.floor(t/3))),u=cl((t-ph*3)/3),x=40,y=25,a=0;
+ for(var i=0;i<ph;i++){x+=SEG[i][1];y+=SEG[i][2];a+=SEG[i][3]}
+ var g=SEG[ph],e=u*u*(3-2*u);x+=g[1]*e;y+=g[2]*e;a+=g[3]*e;
+ var m=Math.hypot(g[1],g[2]);if(m)ray(c,x,y,x+g[1]/m*8,y+g[2]/m*8,C.w);
+ robot(c,x,y,a,'#2a6fb0');txt(c,g[0],8,9.5,C.w);
+ P={x:x,y:y,a:a,vx:g[1],vy:g[2]};
+ return '<b>'+g[0]+'.</b> '+g[4]}};
+function mkPer(wp){return {id:wp?'per':'clr',name:wp?'Persona en la ruta':'Ruta despejada',sub:wp?'Frena, espera y reanuda':'Avanza sin detenerse',T:wp?13:10,th:wp?5.5:6,draw:function(c,t){
+ room(c);var x,st=0,py=8;
+ if(wp){py=lerp(8,52,(t-2)/7.5);var tau=t-2.8;x=t<2.8?10+10*t:t<4.2?38+10*tau-3.571*tau*tau:t<7.6?45:lerp(45,90,(t-7.6)/4.4);st=t<2.8?0:t<4.2?1:t<7.6?2:0}
+ else x=10+80*cl(t/9);
+ var col=st===0?C.ok:st===1?C.w:C.e;
+ c.strokeStyle=col;c.lineWidth=.3;c.beginPath();c.arc(x,30,12,0,7);c.stroke();c.beginPath();c.arc(x,30,7,0,7);c.stroke();
+ if(wp){c.fillStyle='#e0a030';c.beginPath();c.arc(55,py,2,0,7);c.fill();txt(c,'Persona',51,py-3.5,'#e0a030')}
+ robot(c,x,30,0,'#2a6fb0');
+ P={x:x,y:30,a:0,st:st,px:wp?55:null,py:py};
+ if(!wp)return '<b>No hay personas ni obstáculos.</b> Avanza a velocidad nominal con el campo de seguridad en verde.';
+ return t<2.8?'<b>Ruta libre.</b> Avanza a velocidad nominal; el campo de seguridad es verde.':t<4.2?'<b>Persona detectada</b> en el campo de advertencia (amarillo): reduce la velocidad.':t<7.6?'<b>Persona dentro del campo de seguridad</b> (rojo): se detiene y espera.':'<b>Zona despejada.</b> Reanuda la marcha.'}}}
+var s4=mkPer(true),s5=mkPer(false);
+var S=[s6,s1,s2,s3,s4,s5],cur=0,t0=0,paused=false,tp=0,raf=0;
+function size(){var r=window.devicePixelRatio||1,w=cv.clientWidth;cv.width=w*r;cv.height=w*.6*r}
+function drawOn(canvas,s,t){var c=canvas.getContext('2d'),k=canvas.width/100;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,100,60);return s.draw(c,t)}
+function build(){lst.textContent='';S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='si'+(i===cur?' sel':'');var th=document.createElement('canvas');th.width=192;th.height=116;var tx=document.createElement('div');tx.innerHTML='<b></b><span></span>';tx.firstChild.textContent=s.name;tx.lastChild.textContent=s.sub;b.appendChild(th);b.appendChild(tx);b.onclick=function(){cur=i;tp=0;t0=performance.now();build()};lst.appendChild(b);drawOn(th,s,s.th)})}
+function loop(now){if(!ov.classList.contains('on'))return;var s=S[cur];if(!paused)tp=Math.max(0,((now-t0)/1000)%s.T);cap.innerHTML=drawOn(cv,s,tp);sk.value=Math.round(tp/s.T*1000);r3();raf=requestAnimationFrame(loop)}
+function open(){ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';size();build();if(init3()){prep();envI=-1;size3()}t0=performance.now()-tp*1000;raf=requestAnimationFrame(loop)}
+function close(){ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';cancelAnimationFrame(raf)}
+pl.onclick=function(){paused=!paused;pl.textContent=paused?'▶ Reproducir':'⏸ Pausar';if(!paused)t0=performance.now()-tp*1000};
+document.getElementById('hsRst').onclick=function(){tp=0;t0=performance.now()};
+sk.oninput=function(){paused=true;pl.textContent='▶ Reproducir';tp=sk.value/1000*S[cur].T};
+document.getElementById('hsClose').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+window.addEventListener('resize',function(){if(ov.classList.contains('on')){size();size3()}});
+/* ===== Vista 3D con el modelo real ===== */
+var T3=window.THREE,g3=null,no3d=false,gl=document.getElementById('hsGl'),K=100,envG=null,hold=null,envI=-1,follow=false,fx=null,F={};
+function W(x,y,h){return new T3.Vector3((x-50)*K,h||0,(y-30)*K)}
+function setL(l,a){var p=l.geometry.attributes.position,n=0;a.forEach(function(s){p.array.set([s[0].x,s[0].y,s[0].z,s[1].x,s[1].y,s[1].z],n);n+=6});p.needsUpdate=true;l.geometry.setDrawRange(0,a.length*2)}
+function init3(){if(g3||no3d||!T3)return !!g3;
+ try{var r=new T3.WebGLRenderer({canvas:gl,antialias:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.outputEncoding=T3.sRGBEncoding;r.setClearColor(0x0b1118);
+ var sc=new T3.Scene(),cam=new T3.PerspectiveCamera(38,1.6,50,60000),ct=new T3.OrbitControls(cam,gl);
+ ct.enableDamping=true;ct.maxPolarAngle=Math.PI*.49;ct.minDistance=800;ct.maxDistance=20000;
+ sc.add(new T3.HemisphereLight(0xffffff,0x56667a,.95));var dl=new T3.DirectionalLight(0xffffff,.9);dl.position.set(3000,8000,4000);sc.add(dl);
+ var fl=new T3.Mesh(new T3.PlaneGeometry(9200,5200),new T3.MeshStandardMaterial({color:0x1b2430,roughness:.9}));fl.rotation.x=-Math.PI/2;sc.add(fl);
+ g3={r:r,sc:sc,cam:cam,ct:ct};home();return true}catch(e){no3d=true;ov.classList.add('no3d');return false}}
+function home(){follow=false;g3.cam.position.set(0,6500,8500);g3.ct.target.set(0,0,0)}
+function prep(){if(hold)g3.sc.remove(hold);hold=new T3.Group();var src=window.__hypRobot,ok=false;
+ if(src){var c=src.clone(true),tmp=new T3.Group();tmp.add(c);tmp.updateMatrixWorld(true);var b=new T3.Box3().setFromObject(c);
+  if(!b.isEmpty()){var s=b.getSize(new T3.Vector3()),m=Math.max(s.x,s.z);if(m<300||m>1500){c.scale.setScalar(700/m);tmp.updateMatrixWorld(true);b.setFromObject(c)}
+   var ce=b.getCenter(new T3.Vector3());c.position.set(-ce.x,-b.min.y,-ce.z);hold.add(c);ok=true}}
+ if(!ok){var f=new T3.Mesh(new T3.BoxGeometry(640,300,640),new T3.MeshStandardMaterial({color:0x2a6fb0}));f.position.y=150;hold.add(f)}
+ g3.sc.add(hold)}
+function env(i){if(envG)g3.sc.remove(envG);envG=new T3.Group();g3.sc.add(envG);fx=null;F={};var id=S[i].id,wm=new T3.MeshStandardMaterial({color:0x5d7188,roughness:.8});
+ function bx(w,h,d,x,y,z,m){var o=new T3.Mesh(new T3.BoxGeometry(w,h,d),m||wm);o.position.set(x,y,z);envG.add(o);return o}
+ function ln(n,col){var g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(new Float32Array(n*6),3));var l=new T3.LineSegments(g,new T3.LineBasicMaterial({color:col}));l.frustumCulled=false;envG.add(l);return l}
+ function ol(w,h,d,col){var l=new T3.LineSegments(new T3.EdgesGeometry(new T3.BoxGeometry(w,h,d)),new T3.LineBasicMaterial({color:col}));envG.add(l);return l}
+ bx(150,1000,5350,-4600,500,0);bx(150,1000,5350,4600,500,0);bx(9350,1000,150,0,500,2600);
+ if(id!=='win')bx(9350,1000,150,0,500,-2600);
+ if(id==='qr'){var q=document.createElement('canvas');q.width=q.height=64;var x=q.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,64,64);x.fillStyle='#000';for(var a=0;a<8;a++)for(var b=0;b<8;b++)if((a*7+b*13+a*b)%3===0||a%7===0&&b%7===0)x.fillRect(4+a*7,4+b*7,7,7);
+  var tx=new T3.CanvasTexture(q);tx.magFilter=T3.NearestFilter;var pq=new T3.Mesh(new T3.PlaneGeometry(900,900),new T3.MeshBasicMaterial({map:tx}));pq.position.set(W(70,4).x,600,-2520);envG.add(pq);
+  F.g=ol(700,450,560,0xffb74d);F.r=ln(40,0x4fc3f7);
+  fx=function(){F.g.position.copy(W(P.ex,P.ey,250));F.g.rotation.y=-P.a;var a=[];for(var k=0;k<36;k++){var th=k/36*Math.PI*2,dx=Math.cos(th),dy=Math.sin(th),m=1e9;if(dx>0)m=Math.min(m,(96-P.x)/dx);if(dx<0)m=Math.min(m,(4-P.x)/dx);if(dy>0)m=Math.min(m,(56-P.y)/dy);if(dy<0)m=Math.min(m,(4-P.y)/dy);a.push([W(P.x,P.y,350),W(P.x+dx*m,P.y+dy*m,350)])}setL(F.r,a)}}
+ if(id==='esq'){bx(800,600,800,W(50,30).x,300,0,new T3.MeshStandardMaterial({color:0xc0392b}));var go=new T3.Mesh(new T3.CylinderGeometry(180,180,40,24),new T3.MeshStandardMaterial({color:0x66bb6a}));go.position.copy(W(90,30,20));envG.add(go);
+  F.r=ln(8,0xef5350);F.a=new T3.ArrowHelper(new T3.Vector3(1,0,0),new T3.Vector3(),900,0xffb74d,220,130);envG.add(F.a);
+  fx=function(){var a=[];if(Math.abs(P.x-50)<30&&P.x<54)for(var q=0;q<5;q++)a.push([W(P.x+3,P.y+(q-2)*.8,350),W(46,27+q*1.5,350)]);setL(F.r,a);var v=new T3.Vector3(P.vx,0,P.vy);F.a.position.copy(W(P.x,P.y,700));if(v.length()>0)F.a.setDirection(v.normalize())}}
+ if(id==='mov'){F.a=new T3.ArrowHelper(new T3.Vector3(1,0,0),new T3.Vector3(),900,0xffb74d,220,130);envG.add(F.a);fx=function(){var v=new T3.Vector3(P.vx,0,P.vy);F.a.visible=v.length()>0;F.a.position.copy(W(P.x,P.y,700));if(v.length()>0)F.a.setDirection(v.normalize())}}
+ if(id==='win'){var gm=new T3.MeshStandardMaterial({color:0x4fc3f7,transparent:true,opacity:.3,roughness:.1}),xs=[4,22,34,52,70,78,86,96];
+  for(var k=0;k<xs.length-1;k+=2){var w=(xs[k+1]-xs[k])*K;bx(w,1000,300,W((xs[k]+xs[k+1])/2,5.5).x,500,-2450)}
+  F.w=[];W3.forEach(function(w,j){var wd=(w[1]-w[0])*K,cx=W((w[0]+w[1])/2,5.5).x;bx(wd,350,300,cx,175,-2450);bx(wd,100,300,cx,950,-2450);bx(wd,550,40,cx,625,-2450,gm);F.w.push(ol(wd+120,760,420,0xffb74d));F.w[j].position.set(cx,625,-2450)});
+  F.g=ln(24,0x66bb6a);F.rr=ln(24,0xef5350);
+  fx=function(){var g=[],r=[];for(var f=-50;f<=50;f+=5){var p=f*Math.PI/180,hx=P.x+(P.y-7)*Math.tan(p);if(hx<4||hx>96)continue;var o=W(P.x,P.y,350);if(W3.some(function(w){return hx>w[0]&&hx<w[1]}))r.push([o,W(hx,5,350)]);else g.push([o,W(hx,7,350)])}setL(F.g,g);setL(F.rr,r);F.w.forEach(function(l,j){l.visible=P.x>(W3[j][0]+W3[j][1])/2})}}
+ if(id==='per'||id==='clr'){var rm=function(rad){var m=new T3.Mesh(new T3.CircleGeometry(rad,40),new T3.MeshBasicMaterial({color:0x66bb6a,transparent:true,opacity:.2,side:T3.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=15;envG.add(m);return m};
+  F.c1=rm(1200);F.c2=rm(700);
+  if(id==='per'){var pe=new T3.Group(),pm=new T3.MeshStandardMaterial({color:0xe0a030});var bd=new T3.Mesh(new T3.CylinderGeometry(190,170,1100,16),pm);bd.position.y=800;var hd=new T3.Mesh(new T3.SphereGeometry(130,16,12),new T3.MeshStandardMaterial({color:0xe8c9a0}));hd.position.y=1500;var lg=new T3.Mesh(new T3.CylinderGeometry(140,140,250,16),new T3.MeshStandardMaterial({color:0x34495e}));lg.position.y=125;pe.add(bd,hd,lg);envG.add(pe);F.p=pe}
+  fx=function(){var c=P.st===0?0x66bb6a:P.st===1?0xffb74d:0xef5350;F.c1.material.color.setHex(c);F.c2.material.color.setHex(P.st===2?0xef5350:c);F.c1.position.x=F.c2.position.x=W(P.x,30).x;if(F.p&&P.px!=null)F.p.position.copy(W(P.px,P.py))}}}
+function size3(){if(!g3)return;var w=gl.clientWidth,h=gl.clientHeight;if(w&&h){g3.r.setSize(w,h,false);g3.cam.aspect=w/h;g3.cam.updateProjectionMatrix()}}
+function r3(){if(!g3)return;if(envI!==cur){env(cur);envI=cur}
+ var p=W(P.x,P.y);hold.position.copy(p);hold.rotation.y=-P.a;if(fx)fx();
+ if(follow){var d=p.clone().sub(g3.ct.target);d.y=0;g3.cam.position.add(d);g3.ct.target.add(d)}
+ g3.ct.update();g3.r.render(g3.sc,g3.cam)}
+document.getElementById('hsHome').onclick=function(){if(g3)home()};
+document.getElementById('hsFol').onclick=function(){if(!g3)return;follow=!follow;this.style.borderColor=follow?'#4fc3f7':'';if(follow){var p=W(P.x,P.y);g3.ct.target.copy(p);g3.cam.position.set(p.x+1800,1700,p.z+2600)}};
+var eb=document.getElementById('evBtn');
+if(eb){var b=eb.cloneNode(false);b.id='hsBtn';b.removeAttribute('onclick');b.innerHTML='▶ Simulación de operación';eb.insertAdjacentElement('afterend',b);b.onclick=open}
+})();
+</script>
 </body></html>
