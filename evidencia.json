@@ -1,20 +1,123 @@
 {
   "videos": [
-    {"title": "Prueba Funcionamiento Direccion 1", "url": "https://drive.google.com/file/d/17CwyuvCCFJ90lCs0Ks_P8kZ8Nq4Og4Zq/view", "date": "2026-12-13"},
-    {"title": "Calibracion Direccion Con Motores", "url": "https://drive.google.com/file/d/1Nc0nBPTLIEb6-uuiddmsEBQ9VIAbVtLd/view", "date": "2026-12-13"},
-    {"title": "Prueba Holonomia (Lateral)", "url": "https://drive.google.com/file/d/1bS0A_dsryzJoIL6xaWnE9bUPYy4Kl0SF/view", "date": "2026-12-13"},
-    {"title": "Prueba Holonomia (Avanza / Retroceso)", "url": "https://drive.google.com/file/d/1kSvkfIovpXeyIJAfnp71IqP8X7bm7IFOhHnmLJXfSEk/view", "date": "2026-12-13"},
-    {"title": "Prueba Holonomia (Diagonal)", "url": "https://drive.google.com/file/d/16OxNeYv5VUyrVL7-2tvAK3cNfnoPPzhQ/view", "date": "2026-12-13"}
+    {
+      "title": "Prueba de funcionamiento lateral (robot completo)",
+      "url": "https://drive.google.com/file/d/16lQ3DU58DbH0Ajbq8pz96CDxIRoI9lt5/view",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Prueba de avance inalámbrico (control desde la tablet y código QR)",
+      "url": "https://drive.google.com/file/d/1FuPMUHnxq9X1C01zHtDfRtAjZFgVOw-x/view",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Demostración de calibración de dirección swerve (holonómico) desde la tablet HMI",
+      "url": "https://drive.google.com/file/d/1nZip0BMLq6sir7rHnmbtE3_f9xXsp3zn/view",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Demostración de funciones de la HMI Hyperborea",
+      "url": "https://drive.google.com/file/d/1PRcc0203jrBZ76yNFTrg1Dcu-z9oZ9ya/view",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Prueba de funcionamiento de la dirección 1",
+      "url": "https://drive.google.com/file/d/17CwyuvCCFJ90lCs0Ks_P8kZ8Nq4Og4Zq/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Calibración de la dirección con motores",
+      "url": "https://drive.google.com/file/d/1Nc0nBPTLIEb6-uuiddmsEBQ9VIAbVtLd/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Prueba de holonomía (lateral)",
+      "url": "https://drive.google.com/file/d/1bS0A_dsryzJoIL6xaWnE9bUPYy4Kl0SF/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Prueba de holonomía (avance / retroceso)",
+      "url": "https://drive.google.com/file/d/1kSvkfIovpXeyIJAfnp71IqP8X7bm7IFOhHnmLJXfSEk/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Prueba de holonomía (diagonal)",
+      "url": "https://drive.google.com/file/d/16OxNeYv5VUyrVL7-2tvAK3cNfnoPPzhQ/view",
+      "date": "2026-12-13"
+    }
   ],
   "imagenes": [
-    {"title": "Planificacion Prelimnar De Posicion De Componentes", "url": "https://drive.google.com/file/d/1azFkV6KrnHtBHKB6vJwZX3EOT8DYg7Pe/view", "date": "2026-12-13"},
-    {"title": "Instalacion De Primeros Esquineros", "url": "https://drive.google.com/file/d/18QIMT1O-Lz2wEkTp1Wk1eQOh08xunqql/view", "date": "2026-12-13"},
-    {"title": "Instalacion De Marco Inferior De Base", "url": "https://drive.google.com/file/d/1ObPYVZucnTWG5puwVvLZjQpkptiW0Fg8/view", "date": "2026-12-13"},
-    {"title": "Cableado Electrico", "url": "https://drive.google.com/file/d/1xBS-B3yK9kyzFJugVwnOAzRjaJReYaSp/view", "date": "2026-12-13"},
-    {"title": "Instalacion De Paredes / Techo", "url": "https://drive.google.com/file/d/132JfmQcageOARugnuUO4fOrXpk1o3wEV/view", "date": "2026-12-13"},
-    {"title": "Primera Version De App Hmi Hyperborea", "url": "https://drive.google.com/file/d/16V_EphwTctPJaLxljQ2ekWWDbKYhE9gS/view", "date": "2026-12-13"},
-    {"title": "Medicion Ajustes De Esquinero", "url": "https://drive.google.com/file/d/1nfnZdjJLiuUOHf_gX5wsW8wswYzOj4ZJ/view", "date": "2026-12-13"},
-    {"title": "Primera Prueba De Rastreo Lidar", "url": "https://drive.google.com/file/d/1WNgKgGiPyEtHkbkvFMnaR39RnLfGk4G5/view", "date": "2026-12-13"},
-    {"title": "Primera Version 1.0 Hmi Hyperborea", "url": "https://drive.google.com/file/d/1santInNPGw2BVba1N_ltTC1oN-5PfzA-/view", "date": "2026-12-13"}
+    {
+      "title": "Robot ensamblado",
+      "url": "https://drive.google.com/file/d/1I2U9CJRx3SiMnggGojIOtGSYHV165S53/view",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Montaje de motores",
+      "url": "https://drive.google.com/file/d/133sHUk-Hs97bISZtz_XYFJpRsKIJIrnY/view",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Planificación preliminar de la posición de componentes",
+      "url": "https://drive.google.com/file/d/1azFkV6KrnHtBHKB6vJwZX3EOT8DYg7Pe/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Instalación de los primeros esquineros",
+      "url": "https://drive.google.com/file/d/18QIMT1O-Lz2wEkTp1Wk1eQOh08xunqql/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Instalación del marco inferior de la base",
+      "url": "https://drive.google.com/file/d/1ObPYVZucnTWG5puwVvLZjQpkptiW0Fg8/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Cableado eléctrico",
+      "url": "https://drive.google.com/file/d/1xBS-B3yK9kyzFJugVwnOAzRjaJReYaSp/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Instalación de paredes y techo",
+      "url": "https://drive.google.com/file/d/132JfmQcageOARugnuUO4fOrXpk1o3wEV/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Primera versión de la app HMI Hyperborea",
+      "url": "https://drive.google.com/file/d/16V_EphwTctPJaLxljQ2ekWWDbKYhE9gS/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Medición y ajustes del esquinero",
+      "url": "https://drive.google.com/file/d/1nfnZdjJLiuUOHf_gX5wsW8wswYzOj4ZJ/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Primera prueba de rastreo con LiDAR",
+      "url": "https://drive.google.com/file/d/1WNgKgGiPyEtHkbkvFMnaR39RnLfGk4G5/view",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Versión 1.0 de la HMI Hyperborea",
+      "url": "https://drive.google.com/file/d/1santInNPGw2BVba1N_ltTC1oN-5PfzA-/view",
+      "date": "2026-12-13"
+    }
+  ],
+  "codigos": [
+    {
+      "title": "Código de prueba de drivers BTS7960 (Arduino)",
+      "url": "https://drive.google.com/file/d/1ocI9rzWow9VOcLBy_hhsfI3EP0Ce61JK/view",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Código de prueba de los 4 motores (Arduino)",
+      "url": "https://drive.google.com/file/d/1Zc2O2QdjfoQNQj-e798b1TOGdp9_yvkv/view",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Firmware final Arduino Mega 2560 (v4.2, Modbus RTU)",
+      "url": "https://drive.google.com/file/d/1r6LYUlym6ykcFqusTO5O697vEySjvmzt/view",
+      "date": "2026-12-22"
+    }
   ]
 }
